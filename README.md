@@ -1,10 +1,14 @@
-﻿# How does Kubernetes know a Flask app is ready?
+# How does Kubernetes know a Flask app is ready?
 
 [![Local lab checks](https://github.com/rubak714/devops-production-platform/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/rubak714/devops-production-platform/actions/workflows/ci-cd.yaml)
 
 A small Docker and Kubernetes learning project by **Rubaiya Kabir Pranti**. The repository name comes from a deployment exercise. The application is a lab example.
 
 A customer visits `/`. Kubernetes visits `/healthz` again and again to check the process. Both need an answer, but only the customer's visit should increase the homepage counter.
+
+## Explain it to a ten-year-old
+
+Imagine two checkout counters in a shop. A supervisor checks whether each counter is ready before sending a customer there. That check should never count as a sale. Kubernetes asks the app whether it can answer, and Prometheus counts real visits to the homepage.
 
 ## Trace one request
 
@@ -50,10 +54,16 @@ Historical notes describe earlier settings. The current manifests use a local-on
 - Graph empty? Check the named Service port and the target namespace. A ServiceMonitor also needs a compatible operator.
 - Avoid exposing `/work` to the internet. This synthetic load endpoint deliberately consumes CPU.
 
-## Personal exercise for Rubaiya
+## What I learned and my proof
+
+I can separate two questions about the app. Can it answer a request? Has user traffic increased? The [earlier Minikube screenshot](images/hpa.png) is evidence from the scaling exercise. The [automated health check](tests/test_lab.py) verifies the counter behaviour separately. My own run of the new checks is still open.
+
+## Remaining practice for Rubaiya
 
 In a scratch branch, change the Service target port to an unmatched name. Run the tests, explain the failure, fix it and capture your own before-and-after output. This exercise is open.
 
 ## Credit
 
 Rubaiya is the sole human project lead and owns the project decisions and analysis. OpenAI Codex assisted with the health endpoint, lab configuration, automated checks and this guide. Automated results are separate from personal demonstration evidence.
+
+The beginner-friendly writing style follows the earlier [NYC Taxi Dashboard](https://github.com/rubak714/nyc-taxi-dashboard) portfolio example developed with Claude. That credit is for the reference style.
