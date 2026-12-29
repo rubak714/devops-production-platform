@@ -14,10 +14,24 @@ spec:
     spec:
       containers:
       - name: devops-app
-        # image: devops-app:latest
-        image: gcr.io/plated-shelter-483316-q9/devops-app:latest
+        image: devops-app:lab
+        imagePullPolicy: Never
         ports:
-        - containerPort: 5000
+        - name: http
+          containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 5
+          timeoutSeconds: 2
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 15
+          timeoutSeconds: 2
+          failureThreshold: 3
         resources:
           requests:
             cpu: "100m"

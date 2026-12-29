@@ -30,6 +30,12 @@ REQUEST_LATENCY = Histogram(
 # Application Endpoints
 # -----------------------
 
+@app.get("/healthz")
+def health():
+    """Let Kubernetes check the process without recording a user request."""
+    return "ok", 200
+
+
 @app.route("/")
 def home():
     REQUEST_COUNT.labels(method="GET", endpoint="/").inc()
@@ -70,35 +76,3 @@ def metrics():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-
-
-########### local minikube  based app ##############
-
-# from flask import Flask
-# import time
-# import random
-
-# app = Flask(__name__)
-
-# @app.route("/")
-# def home():
-#     return "DevOps Production App is running"
-
-# @app.route("/work")
-# # def work():
-# #     time.sleep(random.uniform(0.1, 0.5))
-# #     return "Work done"
-
-# # to trigger HPA
-# @app.route("/work")
-# def work():
-#     end = time.time() + 5  # burn CPU for 5 seconds
-#     x = 0
-#     while time.time() < end:
-#         x += 1
-#     return "Work done"
-
-# if __name__ == "__main__":
-#     app.run(host="0.0.0.0", port=5000)
-
-########### local minikube based app ##############
