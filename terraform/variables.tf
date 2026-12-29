@@ -1,5 +1,12 @@
 variable "project_id" {
-  default = "plated-shelter-483316-q9"
+  description = "Explicit GCP project for a separately authorised cloud lab"
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = length(trimspace(var.project_id)) > 0
+    error_message = "Set a non-empty project ID."
+  }
 }
 
 variable "region" {
